@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grile Examen Economie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12203a;
+    --ink-2:#1c3050;
+    --paper:#f4efe2;
+    --paper-2:#eae2cd;
+    --gold:#b98a2b;
+    --gold-light:#e0b866;
+    --teal:#2f6e63;
+    --red:#a4372b;
+    --green:#3f7a4d;
+    --line:rgba(18,32,58,0.14);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(circle at 15% 8%, rgba(185,138,43,0.10), transparent 40%),
+      var(--ink);
+    color:var(--paper);
+    font-family:'Inter', sans-serif;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding:28px 16px 60px;
+  }
+  .app{
+    width:100%;
+    max-width:760px;
+  }
+  /* ticker */
+  .ticker-wrap{
+    overflow:hidden;
+    border:1px solid rgba(224,184,102,0.35);
+    border-radius:4px;
+    background:rgba(0,0,0,0.18);
+    margin-bottom:22px;
+    position:relative;
+  }
+  .ticker{
+    display:flex;
+    gap:36px;
+    white-space:nowrap;
+    padding:7px 0;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:0.04em;
+    color:var(--gold-light);
+    animation:scroll 26s linear infinite;
+  }
+  @keyframes scroll{
+    0%{transform:translateX(0);}
+    100%{transform:translateX(-50%);}
+  }
+  .ticker span{opacity:0.85;}
+  .ticker b{color:var(--paper);font-weight:600;}
+
+  header.top{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:26px;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  h1.brand{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:29px;
+    margin:0;
+    letter-spacing:-0.01em;
+    color:var(--paper);
+  }
+  h1.brand em{
+    font-style:normal;
+    color:var(--gold-light);
+  }
+  .subbrand{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:rgba(244,239,226,0.5);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+  }
+
+  /* menu screen */
+  .menu-intro{
+    font-size:15px;
+    line-height:1.6;
+    color:rgba(244,239,226,0.75);
+    max-width:56ch;
+    margin:0 0 26px;
+  }
+  .chapters{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+  }
+  @media(max-width:560px){ .chapters{grid-template-columns:1fr;} }
+
+  .chapter-card{
+    background:var(--paper);
+    color:var(--ink);
+    border-radius:3px;
+    padding:20px 20px 18px;
+    cursor:pointer;
+    position:relative;
+    border:1px solid transparent;
+    transition:transform .15s ease, box-shadow .15s ease;
+    text-align:left;
+  }
+  .chapter-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 24px rgba(0,0,0,0.28);
+    border-color:var(--gold);
+  }
+  .chapter-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--gold);
+    letter-spacing:0.06em;
+  }
+  .chapter-name{
+    font-family:'Fraunces', serif;
+    font-size:19px;
+    font-weight:600;
+    margin:6px 0 10px;
+    line-height:1.2;
+  }
+  .chapter-meta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:rgba(18,32,58,0.55);
+  }
+  .chapter-arrow{
+    position:absolute;
+    right:18px;
+    bottom:18px;
+    font-size:16px;
+    color:var(--teal);
+  }
+
+  .all-card{
+    margin-top:14px;
+    background:linear-gradient(120deg, var(--gold) 0%, var(--gold-light) 100%);
+    color:var(--ink);
+    border-radius:3px;
+    padding:18px 20px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:17px;
+    transition:transform .15s ease;
+  }
+  .all-card:hover{transform:translateY(-2px);}
+  .all-card small{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:400;
+    font-size:11px;
+    margin-top:3px;
+  }
+
+  /* quiz screen */
+  .quiz-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:14px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:rgba(244,239,226,0.6);
+  }
+  .back-link{
+    color:var(--gold-light);
+    cursor:pointer;
+    text-decoration:none;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+  }
+  .back-link:hover{text-decoration:underline;}
+
+  .progress-track{
+    height:5px;
+    background:rgba(244,239,226,0.15);
+    border-radius:3px;
+    overflow:hidden;
+    margin-bottom:24px;
+  }
+  .progress-fill{
+    height:100%;
+    background:linear-gradient(90deg, var(--teal), var(--gold-light));
+    transition:width .3s ease;
+  }
+
+  .score-pill{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    padding:4px 10px;
+    border:1px solid rgba(244,239,226,0.25);
+    border-radius:20px;
+  }
+  .score-pill b{color:var(--gold-light);}
+
+  .question-card{
+    background:var(--paper);
+    color:var(--ink);
+    border-radius:4px;
+    padding:28px 26px 24px;
+  }
+  .q-eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--teal);
+    margin-bottom:10px;
+  }
+  .q-text{
+    font-family:'Fraunces', serif;
+    font-size:20px;
+    font-weight:600;
+    line-height:1.35;
+    margin:0 0 22px;
+  }
+  .options{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .option{
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+    text-align:left;
+    background:rgba(18,32,58,0.03);
+    border:1.5px solid var(--line);
+    border-radius:3px;
+    padding:13px 15px;
+    font-family:'Inter', sans-serif;
+    font-size:14.5px;
+    line-height:1.4;
+    cursor:pointer;
+    color:var(--ink);
+    transition:border-color .12s ease, background .12s ease;
+  }
+  .option:hover:not(.locked){
+    border-color:var(--teal);
+    background:rgba(47,110,99,0.06);
+  }
+  .option .letter{
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:600;
+    font-size:13px;
+    color:var(--teal);
+    flex-shrink:0;
+    width:18px;
+  }
+  .option.correct{
+    border-color:var(--green);
+    background:rgba(63,122,77,0.12);
+  }
+  .option.correct .letter{color:var(--green);}
+  .option.wrong{
+    border-color:var(--red);
+    background:rgba(164,55,43,0.10);
+  }
+  .option.wrong .letter{color:var(--red);}
+  .option.locked{cursor:default;}
+  .option.dim{opacity:0.55;}
+
+  .feedback{
+    margin-top:18px;
+    padding:12px 14px;
+    border-radius:3px;
+    font-size:13.5px;
+    line-height:1.5;
+    display:none;
+  }
+  .feedback.show{display:block;}
+  .feedback.ok{background:rgba(63,122,77,0.12);color:var(--green);border-left:3px solid var(--green);}
+  .feedback.no{background:rgba(164,55,43,0.10);color:var(--red);border-left:3px solid var(--red);}
+  .feedback b{font-family:'IBM Plex Mono', monospace;}
+
+  .next-row{
+    margin-top:20px;
+    display:flex;
+    justify-content:flex-end;
+  }
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    font-weight:500;
+    letter-spacing:0.03em;
+    background:var(--ink);
+    color:var(--paper);
+    border:none;
+    padding:11px 20px;
+    border-radius:3px;
+    cursor:pointer;
+    transition:background .15s ease;
+  }
+  .btn:hover{background:var(--ink-2);}
+  .btn.gold{background:var(--gold);color:var(--ink);}
+  .btn.gold:hover{background:var(--gold-light);}
+  .btn.ghost{
+    background:transparent;
+    border:1px solid rgba(244,239,226,0.3);
+    color:var(--paper);
+  }
+  .btn.ghost:hover{border-color:var(--gold-light);color:var(--gold-light);}
+
+  /* results screen */
+  .result-hero{
+    background:var(--paper);
+    color:var(--ink);
+    border-radius:4px;
+    padding:34px 28px;
+    text-align:center;
+    margin-bottom:22px;
+  }
+  .result-score{
+    font-family:'Fraunces', serif;
+    font-size:52px;
+    font-weight:700;
+    color:var(--ink);
+    line-height:1;
+  }
+  .result-score span{font-size:24px;color:var(--teal);}
+  .result-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:rgba(18,32,58,0.55);
+    margin-top:8px;
+  }
+  .result-verdict{
+    margin-top:14px;
+    font-size:15px;
+    color:var(--ink-2);
+  }
+  .review-title{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:rgba(244,239,226,0.55);
+    margin:26px 0 12px;
+  }
+  .review-item{
+    background:var(--paper);
+    color:var(--ink);
+    border-radius:3px;
+    padding:16px 18px;
+    margin-bottom:10px;
+  }
+  .review-q{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:15px;
+    margin-bottom:8px;
+  }
+  .review-line{
+    font-size:13px;
+    margin:3px 0;
+    font-family:'Inter',sans-serif;
+  }
+  .review-line.your{color:var(--red);}
+  .review-line.right{color:var(--green);}
+  .review-line b{font-family:'IBM Plex Mono', monospace;}
+
+  .actions-row{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    margin-top:24px;
+    flex-wrap:wrap;
+  }
+
+  .hidden{display:none !important;}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="ticker-wrap">
+    <div class="ticker" id="ticker"></div>
+  </div>
+
+  <header class="top">
+    <div>
+      <h1 class="brand">Grile <em>Economie</em></h1>
+      <div class="subbrand">Simulare tip examen · răspuns corect afișat la greșeală</div>
+    </div>
+  </header>
+
+  <!-- MENU SCREEN -->
+  <section id="menu-screen">
+    <p class="menu-intro">Alege un subcapitol pentru a exersa cele 15 întrebări grilă aferente, sau rulează testul general cu toate cele 90 de întrebări amestecate. Dacă bifezi un răspuns greșit, îți arăt imediat varianta corectă.</p>
+    <div class="chapters" id="chapters"></div>
+    <div class="all-card" id="all-card">
+      <div>
+        Test general — toate subcapitolele
+        <small id="all-count"></small>
+      </div>
+      <div>→</div>
+    </div>
+  </section>
+
+  <!-- QUIZ SCREEN -->
+  <section id="quiz-screen" class="hidden">
+    <div class="quiz-header">
+      <a class="back-link" id="back-to-menu">← Înapoi la subcapitole</a>
+      <div class="score-pill">Scor: <b id="live-score">0</b>/<span id="live-total">0</span></div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+    <div class="question-card">
+      <div class="q-eyebrow" id="q-chapter-label"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="next-row">
+        <button class="btn gold hidden" id="next-btn">Următoarea →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS SCREEN -->
+  <section id="result-screen" class="hidden">
+    <div class="result-hero">
+      <div class="result-score"><span id="res-score-num">0</span><span> / <span id="res-total-num">0</span></span></div>
+      <div class="result-label">Rezultat final</div>
+      <div class="result-verdict" id="res-verdict"></div>
+    </div>
+    <div id="review-wrap"></div>
+    <div class="actions-row">
+      <button class="btn gold" id="retry-btn">Reia acest test</button>
+      <button class="btn ghost" id="menu-btn">Alte subcapitole</button>
+    </div>
+  </section>
+
+</div>
+
+<script id="quiz-data" type="application/json">[{"title": "Microeconomie", "questions": [{"num": 1, "question": "După forma de proprietate există:", "options": {"a": "întreprinderi familiale și societăți pe acțiuni", "b": "întreprinderi proprietate privată și întreprinderi proprietate de stat", "c": "întreprinderi naționale și întreprinderi multinaționale", "d": "întreprinderi mici și mijlocii"}, "answer": "b"}, {"num": 2, "question": "Cifra de afaceri exprimă:", "options": {"a": "profitul brut realizat de o firmă", "b": "profitul net realizat de o firmă", "c": "totalitatea încasărilor realizate de o firmă", "d": "cheltuielile de producție"}, "answer": "c"}, {"num": 3, "question": "Teoria trinitară a factorilor de producție identifică următorii factori clasici (tradiționali) de producție:", "options": {"a": "abilitatea întreprinzătorului şi conoaşterea", "b": "munca, natura şi capitalul", "c": "managementul şi marketingul", "d": "tehnologiile, informaţia şi progresul tehnic"}, "answer": "b"}, {"num": 4, "question": "Munca, definită ca factor de producţie, reprezintă:", "options": {"a": "totalitatea resurselor materiale", "b": "capitalul folosit în activitatea productivă", "c": "o activitate conştientă, specific umană", "d": "un factor de producţie derivat"}, "answer": "c"}, {"num": 5, "question": "Capitalul fix reprezintă", "options": {"a": "acea parte a capitalului productiv care participă la mai multe cicluri de producție, se depreciază și își transmite valoarea asupra noilor produse în mod treptat, înlocuindu-se după mai mulți ani de utilizare", "b": "acea parte a capitalului productiv care participă la un singur ciclu de producție, se consumă și își transmite valoarea în decursul acestui ciclu, el trebuind să fie înlocuit cu fiecare nou ciclu de producție", "c": "totalitatea materiilor prime şi materialelor folosite în procesul de producţie", "d": "un factor de producţie primar"}, "answer": "a"}, {"num": 6, "question": "Indicatorul productivitatea (randamentul) factorilor de producție exprimă:", "options": {"a": "valoarea producției obținută la o unitate de factori de producție utilizați", "b": "eforturile (consumul de factori) ce revin la o unitate de producție sau venit", "c": "capacitatea întreprinderii de a obține profit", "d": "sporul de cheltuieli generat de ultima unitate produsă"}, "answer": "a"}, {"num": 7, "question": "Productivitatea medie reprezintă:", "options": {"a": "sporul de producție obținut cu o unitate suplimentară dintr-un anumit factor de producție", "b": "volumul tuturor cheltuielilor realizate pentru obținerea producției", "c": "raportul măsurabil dintre volumul producției totale și, fie volumul total al unui anumit factor utilizat (Fi), fie volumul total al tuturor factorilor implicați într-o activitate economică", "d": "valoarea producției obținute"}, "answer": "c"}, {"num": 8, "question": "În categoria costuri variabile se includ acele cheltuieli care:", "options": {"a": "nu depind de volumul producției", "b": "pe termen scurt, evoluează în același sens cu modificarea producției", "c": "însumează totalitatea cheltuielilor de producție", "d": "variază în orice sens, indiferent de modificarea producției"}, "answer": "b"}, {"num": 9, "question": "Costul marginal al producției reprezintă:", "options": {"a": "sporul de producție obținut la o unitate de cheltuială", "b": "raportul dintre costurile variabile și costurile fixe", "c": "sporul de cheltuieli totale antrenat de creșterea cu o unitate a volumului producției", "d": "raportul dintre costurile fixe și costurile variabile"}, "answer": "c"}, {"num": 10, "question": "În funcție de modul de raportare a costurilor de producție la producția obținută se obțin următoarele categorii de costuri:", "options": {"a": "costuri fixe şi costuri medii", "b": "costuri variabile şi costuri medii", "c": "cost mediu fix, cost mediu variabil şi cost mediu total", "d": "costuri marginale"}, "answer": "c"}, {"num": 11, "question": "Legea generală a ofertei exprimă:", "options": {"a": "raporturile de cauzalitate dintre modificarea consumului unui agent economic și volumul producției", "b": "raporturile de cauzalitate dintre modificarea prețului unui bun X și variația ofertei unui alt bun Y", "c": "variația ofertei în funcție de evoluția cererii pe piață pentru un anumit bun", "d": "raporturile de cauzalitate dintre schimbarea prețului unui bun și cantitatea oferită din acel bun."}, "answer": "d"}, {"num": 12, "question": "Factorii determinanți ai ofertei sunt:", "options": {"a": "preferințele consumatorilor", "b": "nivelul preţului", "c": "nivelul venitului consumatorului", "d": "condițiile de creditare"}, "answer": "b"}, {"num": 13, "question": "Când coeficientul de elasticitate ofertă-preț este mai mare decât 1, oferta este:", "options": {"a": "elastică", "b": "inelastică", "c": "cu elasticitate unitară", "d": "perfect inelastică"}, "answer": "a"}, {"num": 14, "question": "Funcția cererii descrie:", "options": {"a": "comportamentul producătorului unui anumit bun economic", "b": "comportamentul vânzătorilor pe piață", "c": "comportamentul consumatorului în calitate de agent economic solicitant", "d": "evoluția diferitelor variabile ale pieței"}, "answer": "c"}, {"num": 15, "question": "Elasticitatea cererii în raport de preț:", "options": {"a": "măsoară gradul de sensibilitate al ofertei la modificarea factorilor de influenţă", "b": "măsoară gradul de sensibilitate al vânzătorilor la modificarea preţului", "c": "măsoară gradul în care modificarea ofertei determină modificarea venitului", "d": "măsoară gradul în care modificarea prețului determină modificarea cererii"}, "answer": "d"}]}, {"title": "Macroeconomie", "questions": [{"num": 1, "question": "Produsul intern brut (PIB) reprezintă:", "options": {"a": "producţia finală de bunuri şi servicii obţinute doar de către agenţii economici autohtoni, care îşi desfăşoară activitatea în interiorul ţării, într-un an;", "b": "producţia finală de bunuri şi servicii obţinute de către toţi agenţii economici (autohtoni şi străini), care îşi desfăşoară activitatea în interiorul ţării, într-un an;", "c": "producţia finală de bunuri şi servicii obţinute doar de către agenţii economici străini, care îşi desfăşoară activitatea în interiorul ţării, în decurs de un an;", "d": "producţia finală de bunuri şi servicii obţinute de către toţi agenţii economici (autohtoni şi străini), care îşi desfăşoară activitatea în exteriorul ţării, pe perioada unui an;"}, "answer": "b"}, {"num": 2, "question": "Produsul național brut (PNB) reprezintă:", "options": {"a": "valoarea bunurilor şi serviciilor finale realizate de agenţii economici naţionali, atât în ţară cât şi în afara acesteia, în decursul unui an;", "b": "valoarea bunurilor şi serviciilor finale realizate de agenţii economici străini, atât în ţară cât şi în afara acesteia, în decursul unui an;", "c": "valoarea bunurilor şi serviciilor intermediare realizate de agenţii economici naţionali, atât în ţară cât şi în afara acesteia, în decurs de un an;", "d": "valoarea bunurilor şi serviciilor finale realizate de agenţii economici naţionali, numai în interiorul ţării, în decursul unei perioade de un an;"}, "answer": "a"}, {"num": 3, "question": "Precizaţi care dintre următoarele relaţii este corectă:", "options": {"a": "PNB = PIN + PIB.", "b": "PIB = PGB + Consumul intermediar (Ci);", "c": "PIN = PIB – Amortizare (A);", "d": "PNN = PIN + VN – Amortizare (A);"}, "answer": "c"}, {"num": 4, "question": "Precizaţi care dintre următoarele relaţii este incorectă:", "options": {"a": "PIB = PGB – Consumul intermediar (Ci);", "b": "PIN = VANi ;", "c": "PNN = PNB + Amortizare (A);", "d": "PIB = PIN + Amortizare (A);"}, "answer": "c"}, {"num": 5, "question": "Produsului intern brut (PIB) se calculează în modul următor:", "options": {"a": "PIB = PIN – Amortizare (A);", "b": "PIB = VABi ;", "c": "PIB = PGB + Consumul intermediar (Ci) ;", "d": "PIB = PNB – PNN;"}, "answer": "b"}, {"num": 6, "question": "În perioada recesiunii economice, măsurile de politică bugetară cu caracter anticiclic presupun:", "options": {"a": "menținerea sau creșterea ponderii cheltuielilor publice în PIB;", "b": "creșterea gradului de fiscalitate;", "c": "scăderea ponderii cheltuielilor publice în PIB;", "d": "creșterea ratei dobânzii de politică monetară;"}, "answer": "a"}, {"num": 7, "question": "În faza de recesiune/criză economică, politicile economice anticiclice presupun:", "options": {"a": "scăderea ponderii cheltuielilor publice în PIB;", "b": "creșterea ratei dobânzii de politică monetară", "c": "menținerea sau reducerea gradului de fiscalitate;", "d": "reducerea volumului creditului în economie;"}, "answer": "c"}, {"num": 8, "question": "În faza de creștere economică prelungită, politicile economice anticiclice urmăresc:", "options": {"a": "reducerea gradului de fiscalitate;", "b": "menținerea sau reducerea ponderii cheltuielilor publice în PIB;", "c": "scăderea ratei dobânzii de politică monetară", "d": "creșterea ponderii cheltuielilor publice în PIB;"}, "answer": "b"}, {"num": 9, "question": "În perioada de creștere economică susținută, politicile economice anticiclice presupun:", "options": {"a": "reducerea gradului de fiscalitate;", "b": "o politică fiscală neutră sau restrictivă;", "c": "scăderea ratei dobânzii de politică monetară", "d": "creșterea ponderii cheltuielilor publice în PIB;"}, "answer": "b"}, {"num": 10, "question": "Inflaţia prin cerere apare ca urmare:", "options": {"a": "a scăderii cererii agregate, într-un ritm mai mare decât oferta agregată;", "b": "a creşterii cererii agregate, într-un ritm mai mic decât oferta agregată;", "c": "a creşterii ofertei agregate, în acelaşi ritm cu cererea agregată;", "d": "a creşterii cererii agregate, într-un ritm mai mare decât oferta agregată;"}, "answer": "d"}, {"num": 11, "question": "Factorii care determină creşterea costurilor şi pot deveni cauze ale inflaţiei prin costuri sunt:", "options": {"a": "creşterea salariilor într-un ritm superior creşterii productivităţii muncii;", "b": "scăderea prețurilor la materii prime și materiale;", "c": "presiunea fiscală scăzută, în special cea privind impozitele indirecte;", "d": "evoluţia salariilor într-o dinamică cel mult egală cu cea a productivităţii muncii;"}, "answer": "a"}, {"num": 12, "question": "Inflația este un proces care presupune:", "options": {"a": "scăderea generalizată a prețurilor și tarifelor din economie;", "b": "aprecierea banilor atât pe plan național, cât și față de alte monede;", "c": "creșterea generalizată a prețurilor și tarifelor din economie;", "d": "un echilibru atât pe piața bunurilor, cât și pe piața monetară;"}, "answer": "c"}, {"num": 13, "question": "Creșterea cererii agregate poate fi determinată de următoarele cauze:", "options": {"a": "creşterea cheltuielilor de consum ale populaţiei și agenților economici;", "b": "scăderea investițiilor din economie;", "c": "scăderea achizițiilor publice (guvernamentale);", "d": "creșterea rapidă a importurilor;"}, "answer": "a"}, {"num": 14, "question": "Nivelul şomajului se determină astfel:", "options": {"a": "în mărime absolută, ca diferență între populația activă și numărul şomerilor;", "b": "în mărime absolută, exprimată prin numărul celor ocupaţi și neocupați;", "c": "în mărime relativă, ca raport procentual între numărul şomerilor şi populaţia activă;", "d": "în mărime relativă, ca raport procentual între populaţia activă şi numărul şomerilor;"}, "answer": "c"}, {"num": 15, "question": "Șomajul voluntar are următoarele forme de manifestare:", "options": {"a": "șomajul tranzitoriu („fricțional”);", "b": "șomajul structural;", "c": "șomajul ciclic;", "d": "șomajul sezonier;"}, "answer": "a"}]}, {"title": "Management", "questions": [{"num": 1, "question": "Controlul tehnic de calitate este o activitate specifică pentru următoarea funcțiune a întreprinderii:", "options": {"a": "cercetare-dezvoltare", "b": "producție", "c": "comercială", "d": "financiar-contabilă"}, "answer": "b"}, {"num": 2, "question": "Dezvoltarea de produse noi este o activitate specifică pentru următoarea funcțiune a întreprinderii:", "options": {"a": "cercetare-dezvoltare", "b": "producție", "c": "resurse umane", "d": "financiar-contabilă"}, "answer": "a"}, {"num": 3, "question": "Constituie factor economic al macromediului unei întreprinderi:", "options": {"a": "clienții întreprinderii", "b": "rata inflației", "c": "politicile naționale privind mediul", "d": "evoluțiile tehnologice în sectorul de activitate în care acționează întreprinderea"}, "answer": "b"}, {"num": 4, "question": "Cel mai important client al firmei SC ALFA SRL și-a încetat activitatea din cauza cronicizării unor probleme financiare. Pentru întreprinderea SC ALFA SRL această situație reprezintă (în analiza SWOT):", "options": {"a": "punct forte", "b": "punct slab", "c": "oportunitate", "d": "amenințare"}, "answer": "d"}, {"num": 5, "question": "Gruparea angajaților pe subdiviziuni organizatorice (departamente, servicii, secții, ateliere et", "options": {"c": "antrenare", "a": "previziune", "b": "organizare", "d": "control-evaluare"}, "answer": "b"}, {"num": 6, "question": "Funcția de coordonare a managementului cuprinde un ansamblu de activități prin care se asigură:", "options": {"a": "armonizarea și sincronizarea acțiunilor individuale și colective din cadrul întreprinderii", "b": "extrapolarea tendințelor prezente în activitatea întreprinderii", "c": "reconsiderarea factorilor care îi motivează pe salariații întreprinderii", "d": "eliminarea cauzelor care au condus la performanțe sub standardele stabilite inițial"}, "answer": "a"}, {"num": 7, "question": "Compararea rezultatelor (realizărilor) cu obiectivele (standardele stabilite inițial) și evidențierea abaterilor este o componentă a următoarei funcții a managementului:", "options": {"a": "previziune", "b": "organizare", "c": "coordonare", "d": "control-evaluare"}, "answer": "d"}, {"num": 8, "question": "Rezultatul concret al unei prognoze este reprezentat de:", "options": {"a": "strategie oferită întreprinderii", "b": "soluție alternativă situației actuale, cu caracter imperativ", "c": "inițierea unui program de cercetare", "d": "cunoaștere aprofundată a concurenței"}, "answer": "a"}, {"num": 9, "question": "Îndeplinirea corespunzătoare a funcției de antrenare a managementului presupune:", "options": {"a": "înțelegerea de către manageri a rolului și particularităților factorului uman din întreprindere", "b": "manageri cu pregătire profesională deosebită în domeniul de activitate în care activează", "c": "controlul exercitat de către manageri asupra tuturor acțiunilor subordonaților", "d": "un sistem de motivare bazat în principal pe sancțiuni"}, "answer": "a"}, {"num": 10, "question": "Sfera de autoritate reprezintă:", "options": {"a": "gradul de îndeplinire a sarcinilor de către manager", "b": "numărul de persoane sau de compartimente subordonate nemijlocit de către un manager", "c": "cantitatea de muncă pe care trebuie să o depună un manager", "d": "competențele pe care le deține un manager în domeniul postului ocupat"}, "answer": "b"}, {"num": 11, "question": "Comunicarea verticală ascendentă constă în transmiterea de mesaje:", "options": {"a": "între manageri-subordonați", "b": "între subordonați-manageri", "c": "de tip oblic", "d": "nonverbale"}, "answer": "b"}, {"num": 12, "question": "Domnul Krath Biro, directorul economic al S.C. PROMOB S.A., în reuniunea avută cu subordonații săi, a fost de părere că “… decizia deja abordată a fost posibilă deoarece am știut să înlăturăm improvizația și rutina, dar și datorită încadrării în perioada optimă de operaționalizare”. Analizați opinia directorului economic și recunoașteți la care cerințe de raționalitate a deciziei s-a referit directorul economic:", "options": {"a": "fundamentarea științifică și oportunitatea", "b": "oportunitatea și conținutul complet", "c": "claritatea, concizia și caracterul necontradictoriu", "d": "împuternicirea și fundamentarea științifică"}, "answer": "a"}, {"num": 13, "question": "Cerința ca o decizie să fie împuternicită se referă la faptul că:", "options": {"a": "este adoptată de cel în ale cărui sarcini este înscrisă în mod expres", "b": "este adoptată de către un specialist", "c": "este în concordanță cu obiectivele întreprinderii", "d": "este adoptată la nivelul managementului de vârf"}, "answer": "a"}, {"num": 14, "question": "Marian Dragu este supervizorul unei echipe de vânzări. În activitatea sa de conducere el încurajează frecvent angajații să-și exprime liber opiniile și ține cont de ele în formularea obiectivelor echipei, le apreciază acțiunile creative și stimulează colaborare", "options": {"a": "autoritar", "b": "democrat", "c": "permisiv", "d": "manipulativ"}, "answer": "b"}, {"num": 15, "question": "Reprezintă elementele ”cele mai vizibile” ale unei culturi organizaționale:", "options": {"a": "semnele", "b": "miturile", "c": "tabuurile", "d": "percepțiile salariaților cu privire la structura puterii în organizație"}, "answer": "a"}]}, {"title": "Finanțe publice", "questions": [{"num": 1, "question": "Care dintre următoarele afirmații referitoare la aspectul formal al bugetului public, este corectă?", "options": {"a": "Bugetul exprimă opțiunile Guvernului în domeniile sale de competență;", "b": "Bugetul reprezintă relațiile economice în formă bănească;", "c": "Bugetul este un document program care înregistrează veniturile și cheltuielile anuale ale statului;", "d": "Bugetul este un act cu caracter obligatoriu care prevede și aprobă veniturile și cheltuielile anuale ale statului."}, "answer": "c"}, {"num": 2, "question": "Care dintre următoarele tipuri de bugete face parte din sistemul public bugetar al unei țări?", "options": {"a": "Bugetul unic al instituțiilor guvernamentale;", "b": "Bugetul de familie;", "c": "Bugetul personal al premierului;", "d": "Bugetul asigurărilor sociale de stat."}, "answer": "d"}, {"num": 3, "question": "Care dintre următoarele principii bugetare presupune includerea detaliată a tuturor veniturilor și cheltuielilor publice în buget, fără omisiuni și fără compensări reciproce?", "options": {"a": "Principiul publicității bugetului;", "b": "Principiul universalității bugetului;", "c": "Principiul specializării bugetare;", "d": "Principiul unității bugetare."}, "answer": "b"}, {"num": 4, "question": "Principiul echilibrului bugetar, se referă la:", "options": {"a": "Stabilirea nivelurilor impozitelor și taxelor locale;", "b": "Asigurarea că partea de cheltuieli a unui buget este acoperită integral din veniturile acestuia;", "c": "Consultarea autorităților administrației publice locale în procesul de alocare a resurselor financiare;", "d": "Realizarea echilibrării financiare a unităților administrative-teritoriale aflate în dificultate prin alocarea de sume din fondul de rezervă bugetară."}, "answer": "b"}, {"num": 5, "question": "Care dintre următoarele principii bugetare se referă la faptul că toate operațiunile bugetare trebuie exprimate în moneda națională?", "options": {"a": "Principiul consultării;", "b": "Principiul solidarității;", "c": "Principiul unității monetare;", "d": "Principiul proporționalității."}, "answer": "c"}, {"num": 6, "question": "Care dintre următoarele reguli se aplică în construcția și execuția bugetului, conform Legii finanțelor publice (nr. 500/2002)?", "options": {"a": "Orice cheltuială poate fi înscrisă în buget fără o bază legală specifică;", "b": "Propunerile legislative pentru creșterea cheltuielilor bugetare trebuie să includă mijloacele necesare acoperirii acestora;", "c": "Propunerile legislative care micșorează veniturile sau majorează cheltuielile trebuie să includă o fișă financiară, dar aceasta nu trebuie să fie actualizată în timpul procesului legislativ;", "d": "Actele normative pot fi aprobate fără precizarea surselor de acoperire a diminuării veniturilor sau a majorării cheltuielilor bugetare."}, "answer": "b"}, {"num": 7, "question": "Conform Legii finanțelor publice (nr. 500/2002), care dintre următoarele afirmații este adevărată?", "options": {"a": "Cheltuielile bugetare pot fi înscrise în buget și angajate fără o bază legală specifică;", "b": "Nicio cheltuială nu poate fi înscrisă în buget și nici angajată și efectuată din buget fără o bază legală pentru respectiva cheltuială;", "c": "Propunerile legislative nu trebuie să includă mijloacele necesare acoperirii majorării cheltuielilor bugetare;", "d": "Actele normative pot fi aprobate fără a specifica sursele de acoperire a diminuării veniturilor sau a majorării cheltuielilor bugetare."}, "answer": "b"}, {"num": 8, "question": "Care dintre următorii factori are o influență semnificativă asupra nivelului cheltuielilor publice prin crearea suprastructurii urbane și finanțarea utilităților publice corespunzătoare cerințelor modernității?", "options": {"a": "Factorii demografici;", "b": "Factorii economici;", "c": "Urbanizarea;", "d": "Factorii politici."}, "answer": "c"}, {"num": 9, "question": "Care dintre următoarele categorii NU face parte din criteriile de clasificare a cheltuielilor publice?", "options": {"a": "Clasificarea administrativă;", "b": "Clasificarea funcțională;", "c": "Clasificarea socială;", "d": "Clasificarea economică."}, "answer": "c"}, {"num": 10, "question": "Care dintre următoarele afirmații este adevărată în legătură cu cheltuielile de capital?", "options": {"a": "Sunt destinate asigurării bunului mers al activității societăților private;", "b": "Cuprind plățile privind salariile și indemnizațiile acordate funcționarilor publici;", "c": "Sunt destinate realizării unor bunuri publice cu caracter durabil;", "d": "Sunt cheltuieli temporare care nu presupun o ieșire definitivă de resurse."}, "answer": "c"}, {"num": 11, "question": "Care dintre următoarele tipuri de resurse NU face parte din categoriile resurselor financiare publice?", "options": {"a": "Veniturile fiscale;", "b": "Veniturile nefiscale;", "c": "Resursele de trezorerie.", "d": "Resursele provenind din investiții private."}, "answer": "d"}, {"num": 12, "question": "Ce caracteristică NU este asociată impozitelor?", "options": {"a": "Sunt o plată bănească;", "b": "Sunt o prelevare impusă și încasată prin puterea de constrângere a statului;", "c": "Sunt o formă de donație voluntară către stat;", "d": "Sunt o prelevare impusă tuturor persoanelor fizice sau juridice care realizează venit dintr-o anumită sursă sau posedă un anumit gen de avere."}, "answer": "c"}, {"num": 13, "question": "Care dintre următoarele elemente nu este un element tehnic al impozitelor?", "options": {"a": "Obiectul impunerii;", "b": "Suportatorul impozitului;", "c": "Ziua de plată a veniturilor de natură salarială;", "d": "Baza impozabilă."}, "answer": "c"}, {"num": 14, "question": "Ce reprezintă termenul de plată al impozitului?", "options": {"a": "Data la care impozitul trebuie să fie plătit;", "b": "Intervalul de timp în care impozitul se poate prescrie;", "c": "Ziua în care contribuabilul primește notificarea de plată;", "d": "Momentul în care impozitul este colectat de către autorități."}, "answer": "a"}, {"num": 15, "question": "Ce reprezintă cota impozitului?", "options": {"a": "Suma fixă plătită de contribuabil cu titlu de abonament la o clinică de sănătate;", "b": "Procentul aplicat asupra bazei impozabile pentru a calcula impozitul;", "c": "Perioada de timp în care trebuie plătit impozitul;", "d": "Numărul de documente necesare pentru a plăti impozitul."}, "answer": "b"}]}, {"title": "Contabilitate", "questions": [{"num": 1, "question": "Sunt considerate documente justificative următoarele:", "options": {"a": "registrul jurnal, registrul inventar şi cartea mare;", "b": "situaţiile financiare anuale;", "c": "documentele în care se consemnează orice operaţie ce afectează patrimoniul entităţii acolo şi atunci când a avut loc;", "d": "raportările contabile de semestru;"}, "answer": "c"}, {"num": 2, "question": "Registrele principale reţinute de Legea contabilităţii sunt:", "options": {"a": "fişa de cont maestru-şah şi fişa de cont pentru operaţii diverse;", "b": "registrul pentru încasări şi plăţi şi nota de contabilitate;", "c": "bilanţul contabil, contul de profit şi pierdere şi balanţa de verificare;", "d": "registrul jurnal, registrul inventar şi registrul cartea mare;"}, "answer": "d"}, {"num": 3, "question": "Documentele contabile se delimitează pe următoarele categorii semnificative:", "options": {"a": "fişe de cont, balanţe de verificare, registre contabile;", "b": "documente justificative, registre contabile şi documente de sinteză şi raportare;", "c": "registre contabile şi documente statistice;", "d": "documente operaţionale şi documente de evidenţă."}, "answer": "b"}, {"num": 4, "question": "În funcţie de aspectele urmărite, verificarea documentelor se referă la:", "options": {"a": "modul în care sunt prelucrate documentele;", "b": "aspecte ce privesc forma şi fondul;", "c": "tipul formularului utilizat;", "d": "felul registrului în care se înregistrează;"}, "answer": "b"}, {"num": 5, "question": "Situaţiile financiare ale entităţilor mici conţin:", "options": {"a": "registrul jurnal, registrul inventar şi cartea mare;", "b": "registrul jurnal, contul de profit şi pierdere, balanța de verificare;", "c": "contul de profit şi pierdere, situaţia modificărilor capitalului propriu și situaţia fluxurilor de trezorerie;", "d": "bilanţul prescurtat, cont de profit şi pierdere şi note explicative."}, "answer": "d"}, {"num": 6, "question": "Reconstituirea documentelor contabile se realizează:", "options": {"a": "în situaţiile în care este necesară dublarea anumitor documente;", "b": "în cazul pierderii, sustragerii sau distrugerii anumitor documente;", "c": "pentru documentele ce se păstrează mai mult de 50 de ani în arhiva unităţii;", "d": "pentru documentele cu regim special."}, "answer": "b"}, {"num": 7, "question": "În funcţie de modul de completare şi de importanţa pe care o au elementele structurale ale documentelor justificative se delimitează în:", "options": {"a": "elemente comune şi elemente specifice;", "b": "elemente de evidenţă primară şi elemente de evidenţă secundară;", "c": "elemente sintetice şi elemente analitice;", "d": "elemente active şi elemente pasive;"}, "answer": "a"}, {"num": 8, "question": "Datoriile entităţii provenite din cumpărări de stocuri şi servicii sunt reflectate cu elementul patrimonial de pasiv:", "options": {"a": "Credite bancare pe termen lung;", "b": "Sume datorate acţionarilor/asociaţilor;", "c": "Furnizori;", "d": "Clienţi-creditori."}, "answer": "c"}, {"num": 9, "question": "Terenuri, clădiri sau părţi ale unor clădiri, care sunt deţinute mai degrabă pentru a se obţine venituri din chirii sau pentru creşterea valorii acestora, decât pentru a fi utilizate (pentru producerea de bunuri sau prestarea de servicii, ori în scopuri administrative) sau vândute pe parcursul desfăşurării normale a activităţii se reflectă în contabilitate cu ajutorul elementului:", "options": {"a": "Terenuri;", "b": "Construcții;", "c": "Investiții imobiliare;", "d": "Imobilizări corporale."}, "answer": "c"}, {"num": 10, "question": "Obligaţia entităţii faţă de proprii angajaţi atât pentru salariile în bani sau în natură, cât şi pentru adaosurile şi premiile incluse în fondul de salarii se reflectă în contabilitate cu ajutorul elementului:", "options": {"a": "Personal – salarii datorate;", "b": "Prime privind participarea personalului la profit;", "c": "Reţineri din salarii datorate terţilor;", "d": "Alte datorii în legătură cu personalul."}, "answer": "a"}, {"num": 11, "question": "În funcţie de importanţa şi frecvenţa utilizării lor, documentele contabile pot fi:", "options": {"a": "financiare și justificative;", "b": "tipizate și netipizate;", "c": "de sinteză și de raportare;", "d": "comune și specifice."}, "answer": "b"}, {"num": 12, "question": "În documentele financiar-contabile nu sunt admise:", "options": {"a": "înscrierea unor simboluri de conturi;", "b": "includerea unor date cantitative;", "c": "ștersături, modificări și nici lăsarea de spații libere;", "d": "menționarea numărului și datei documentului."}, "answer": "c"}, {"num": 13, "question": "Verificarea de fond a documentelor justificative se referă la aspecte ce privesc:", "options": {"a": "folosirea modelului de document corespunzător naturii operaţiei consemnate;", "b": "completarea tuturor elementelor pe care le conţine documentul;", "c": "existenţa semnăturilor persoanelor responsabile pentru întocmirea, avizarea şi aprobarea operaţiilor consemnate;", "d": "necesitatea, legalitatea, oportunitatea şi economicitatea operaţiilor consemnate în documente."}, "answer": "d"}, {"num": 14, "question": "Formularul propriu-zis al registrului cartea mare poate fi înlocuit cu:", "options": {"a": "balanțele de verificare;", "b": "fişele de cont pentru operaţii diverse;", "c": "contul de profit și pierdere;", "d": "bilanțul."}, "answer": "b"}, {"num": 15, "question": "În categoria generală a documentelor contabile de sinteză şi raportare, se pot avea în vedere şi:", "options": {"a": "registrele contabile;", "b": "documentele justificative;", "c": "raportările contabile de semestru;", "d": "fişele de cont pentru operaţii diverse."}, "answer": "c"}]}, {"title": "Informatica economică", "questions": [{"num": 1, "question": "Materia primă din care se obţin informaţiile sunt:", "options": {"a": "fenomenele;", "b": "datele;", "c": "cunoştinţele;", "d": "deciziile;"}, "answer": "b"}, {"num": 2, "question": "Ce se înțelege prin dată, în informatică?:", "options": {"a": "totalitatea noțiunilor, ideilor, informațiilor pe care le are cineva într-un domeniu oarecare;", "b": "modalitatea de prezentare a informației;", "c": "un model de reprezentare a informației, accesibil unui anumit procesor (om, unitate centrală, program), model cu care se poate opera, pentru a obține noi informații despre fenomenele, procesele și obiectele lumii reale;", "d": "unitatea de măsură a cantității de informație;"}, "answer": "c"}, {"num": 3, "question": "Ce exprimă informația numerică (digitală)?:", "options": {"a": "aspectul calitativ al fenomenelor;", "b": "dimensiunea temporală, conținutul și forma informației", "c": "parametri cu variație continuă din cadrul proceselor tehnologice;", "d": "aspectul cantitativ al fenomenelor"}, "answer": "d"}, {"num": 4, "question": "Care din următoarele este unul din obiectivele esențiale ale sistemelor informaționale:", "options": {"a": "sprijinirea procesului decizional;", "b": "prelucrarea tranzacțiilor;", "c": "transformarea datelor în informații pentru conducere;", "d": "prelucrarea rațională și eficientă a datelor;"}, "answer": "a"}, {"num": 5, "question": "Ce sunt informațiile previzionale?", "options": {"a": ". sunt cele rezultate din agregarea informațiilor elementare pentru caracterizarea unui proces sau fenomen;", "b": "sunt cele ce reprezintă procese sau fenomene în curs de desfășurare;", "c": "sunt cele ce se referă la procese sau fenomene care au avut loc și care s-au terminat;", "d": "sunt cele cuprinse în planuri și programe și comensurează procese și fenomene ce se vor desfășura în viitor"}, "answer": "d"}, {"num": 6, "question": "Definiți fișierul de date din punct de vedere logi", "options": {"c": "Fișierul de date reprezintă un bloc de date", "a": "Fișierul de date reprezintă o mulțime organizată de câmpuri și caractere", "b": "Fișierul de date reprezintă o memorie externă", "d": "Fișierul de date reprezintă o mulțime organizată de articole"}, "answer": "d"}, {"num": 7, "question": "O bază de date reprezintă:", "options": {"a": "un ansamblu coordonat de programe care permite descrierea, memorarea, manipularea, interogarea și tratarea datelor conținute într-un fișier;", "b": "ansamblul datelor, informațiilor și deciziilor, necesare desfășurării unei anumite operații, acțiuni sau activități;", "c": ", ansamblu partajat între mai mulți utilizatori în mod concurent și competitiv;", "d": "o mulțime ordonată de date (elementare sau structuri de date) pe care s-a definit un grup de operatori de bază cu o anumită semantică;"}, "answer": "c"}, {"num": 8, "question": "Care dintre următoarele atribute sunt proprii unui sistem de calcul numeric:", "options": {"a": "prelucrează un volum foarte mic de informație într-un interval de timp foarte mare;", "b": "prelucrează informație codificată sub forma binară;", "c": "prelucrează informație codificată sub forma zecimală;", "d": "ordinea de execuție a proceselor de calcul este în conformitate cu un anumit algoritm, execuția instrucțiunilor făcându-se în mod manual."}, "answer": "b"}, {"num": 9, "question": "Unitatea elementară de informație pentru un calculator este:", "options": {"a": "Bitul", "b": "Kilooctetul", "c": "Megaoctetul", "d": "Gigaoctetul"}, "answer": "a"}, {"num": 10, "question": "Un sistem de calcul electronic este alcătuit din:", "options": {"a": "SISTEM DE OPERARE", "b": "HARDWARE ȘI SOFTWARE", "c": "SOFTWARE ȘI SISTEM DE OPERARE", "d": "HARDWARE"}, "answer": "b"}, {"num": 11, "question": "Care este cea mai mică locație de memorie adresabilă?", "options": {"a": "1 byte", "b": "2 octeți", "c": "8 octeți", "d": "semioctetul"}, "answer": "a"}, {"num": 12, "question": "Un suport de înregistrare a datelor în vederea prelucrării automate este:", "options": {"a": "Un periferic al calculatorului", "b": "Un document de înregistrare a datelor", "c": "Un purtător material capabil să stocheze, să păstreze și să restituie la cerere date sau informații", "d": "Un suport al memoriei interne"}, "answer": "c"}, {"num": 13, "question": "Unde se pot salva fișierele program:", "options": {"a": "În procesor", "b": "Pe harddisc", "c": "În memoria RAM", "d": "În memoria ROM"}, "answer": "b"}, {"num": 14, "question": "Care sunt cele două componente majore ale unui sistem de operare?:", "options": {"a": "programe de gestiune procese și programe de gestiune a memoriei;", "b": "programe de gestiune a fișierelor și programe de gestiune întreruperi;", "c": "mediile de programare și programele de depanare;", "d": "programele de comandă-control și programele de servicii"}, "answer": "d"}, {"num": 15, "question": "Sistemele de operare care pot rula simultan mai multe programe, sunt:", "options": {"a": "monotasking;", "b": "multiuser;", "c": "multitasking;", "d": "monouser."}, "answer": "c"}]}]</script>
+<script>
+const DATA = JSON.parse(document.getElementById('quiz-data').textContent);
+
+const menuScreen = document.getElementById('menu-screen');
+const quizScreen = document.getElementById('quiz-screen');
+const resultScreen = document.getElementById('result-screen');
+const chaptersEl = document.getElementById('chapters');
+const allCard = document.getElementById('all-card');
+const allCount = document.getElementById('all-count');
+
+let state = {
+  questions: [],
+  index: 0,
+  score: 0,
+  answered: false,
+  wrongLog: [],
+  chapterName: ''
+};
+
+// ticker content
+const tickerItems = DATA.map(c => `<span><b>${c.title.toUpperCase()}</b> · ${c.questions.length} grile</span>`);
+document.getElementById('ticker').innerHTML = tickerItems.concat(tickerItems).join('<span>◆</span>');
+
+// build chapter cards
+DATA.forEach((ch, i) => {
+  const card = document.createElement('div');
+  card.className = 'chapter-card';
+  card.innerHTML = `
+    <div class="chapter-num">CAP. ${String(i+1).padStart(2,'0')}</div>
+    <div class="chapter-name">${ch.title}</div>
+    <div class="chapter-meta">${ch.questions.length} întrebări</div>
+    <div class="chapter-arrow">→</div>
+  `;
+  card.addEventListener('click', () => startQuiz(ch.title, ch.questions.map(q => ({...q, chapter: ch.title}))));
+  chaptersEl.appendChild(card);
+});
+
+const totalAll = DATA.reduce((s,c) => s + c.questions.length, 0);
+allCount.textContent = `${totalAll} întrebări în total`;
+allCard.addEventListener('click', () => {
+  let all = [];
+  DATA.forEach(ch => ch.questions.forEach(q => all.push({...q, chapter: ch.title})));
+  // shuffle
+  for (let i = all.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [all[i], all[j]] = [all[j], all[i]];
+  }
+  startQuiz('Test general', all);
+});
+
+function startQuiz(name, questions) {
+  state = { questions, index: 0, score: 0, answered: false, wrongLog: [], chapterName: name };
+  menuScreen.classList.add('hidden');
+  resultScreen.classList.add('hidden');
+  quizScreen.classList.remove('hidden');
+  document.getElementById('live-total').textContent = questions.length;
+  renderQuestion();
+}
+
+function renderQuestion() {
+  state.answered = false;
+  const q = state.questions[state.index];
+  document.getElementById('q-chapter-label').textContent = `${q.chapter} · întrebarea ${state.index + 1} din ${state.questions.length}`;
+  document.getElementById('q-text').textContent = q.question;
+  document.getElementById('live-score').textContent = state.score;
+  document.getElementById('progress-fill').style.width = `${(state.index / state.questions.length) * 100}%`;
+
+  const optionsEl = document.getElementById('options');
+  optionsEl.innerHTML = '';
+  const feedback = document.getElementById('feedback');
+  feedback.className = 'feedback';
+  feedback.textContent = '';
+  document.getElementById('next-btn').classList.add('hidden');
+
+  const letters = ['a','b','c','d'];
+  letters.forEach(letter => {
+    if (!(letter in q.options)) return;
+    const opt = document.createElement('div');
+    opt.className = 'option';
+    opt.innerHTML = `<span class="letter">${letter})</span><span>${q.options[letter]}</span>`;
+    opt.addEventListener('click', () => selectAnswer(letter, opt));
+    optionsEl.appendChild(opt);
+  });
+}
+
+function selectAnswer(letter, el) {
+  if (state.answered) return;
+  state.answered = true;
+  const q = state.questions[state.index];
+  const correct = q.answer;
+  const allOpts = document.querySelectorAll('.option');
+
+  allOpts.forEach(o => o.classList.add('locked', 'dim'));
+  el.classList.remove('dim');
+
+  const feedback = document.getElementById('feedback');
+  feedback.classList.add('show');
+
+  if (letter === correct) {
+    state.score++;
+    el.classList.add('correct');
+    feedback.classList.add('ok');
+    feedback.innerHTML = `<b>Corect.</b> Răspunsul <b>${correct})</b> este cel bun.`;
+  } else {
+    el.classList.add('wrong');
+    // highlight the correct one
+    allOpts.forEach(o => {
+      const l = o.querySelector('.letter').textContent.trim().replace(')', '');
+      if (l === correct) { o.classList.add('correct'); o.classList.remove('dim'); }
+    });
+    feedback.classList.add('no');
+    feedback.innerHTML = `<b>Greșit.</b> Ai ales <b>${letter})</b>. Răspunsul corect este <b>${correct}) ${q.options[correct]}</b>`;
+    state.wrongLog.push({
+      chapter: q.chapter,
+      question: q.question,
+      yourAnswer: `${letter}) ${q.options[letter]}`,
+      correctAnswer: `${correct}) ${q.options[correct]}`
+    });
+  }
+
+  document.getElementById('live-score').textContent = state.score;
+  document.getElementById('next-btn').classList.remove('hidden');
+}
+
+document.getElementById('next-btn').addEventListener('click', () => {
+  if (state.index + 1 < state.questions.length) {
+    state.index++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+});
+
+function showResults() {
+  quizScreen.classList.add('hidden');
+  resultScreen.classList.remove('hidden');
+  document.getElementById('progress-fill').style.width = '100%';
+
+  const total = state.questions.length;
+  document.getElementById('res-score-num').textContent = state.score;
+  document.getElementById('res-total-num').textContent = total;
+
+  const pct = Math.round((state.score / total) * 100);
+  const verdictEl = document.getElementById('res-verdict');
+  let verdict;
+  if (pct === 100) verdict = 'Punctaj maxim — subcapitolul este stăpânit perfect.';
+  else if (pct >= 80) verdict = 'Rezultat foarte bun — mai revizuiește punctele ratate.';
+  else if (pct >= 50) verdict = 'Rezultat mediu — merită reluat testul după recapitulare.';
+  else verdict = 'Recapitulare recomandată înainte de a relua testul.';
+  verdictEl.textContent = `${pct}% răspunsuri corecte. ${verdict}`;
+
+  const reviewWrap = document.getElementById('review-wrap');
+  reviewWrap.innerHTML = '';
+  if (state.wrongLog.length > 0) {
+    const title = document.createElement('div');
+    title.className = 'review-title';
+    title.textContent = `De revizuit — ${state.wrongLog.length} întrebări greșite`;
+    reviewWrap.appendChild(title);
+    state.wrongLog.forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'review-item';
+      div.innerHTML = `
+        <div class="review-q">${item.question}</div>
+        <div class="review-line your"><b>Răspunsul tău:</b> ${item.yourAnswer}</div>
+        <div class="review-line right"><b>Corect:</b> ${item.correctAnswer}</div>
+      `;
+      reviewWrap.appendChild(div);
+    });
+  }
+}
+
+document.getElementById('retry-btn').addEventListener('click', () => {
+  startQuiz(state.chapterName, state.questions.map(q => ({...q})));
+});
+document.getElementById('menu-btn').addEventListener('click', backToMenu);
+document.getElementById('back-to-menu').addEventListener('click', backToMenu);
+
+function backToMenu() {
+  quizScreen.classList.add('hidden');
+  resultScreen.classList.add('hidden');
+  menuScreen.classList.remove('hidden');
+}
+</script>
+</body>
+</html>
